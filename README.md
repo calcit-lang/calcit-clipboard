@@ -60,7 +60,7 @@ and adapters come from
 
 https://github.com/calcit-lang/dylib-workflow
 
-本轮源码声明配对正式 Calcit `0.53.0`，不将 Linux 验收扩大为所有平台兼容声明。
+本轮源码配对 `deps.cirru` 声明的正式 Calcit 版本，不将 Linux 验收扩大为所有平台兼容声明。
 本模块不依赖 `@calcit/procs`，不包含前端资源或 COS 部署。
 默认入口显式声明 native target。
 
