@@ -48,11 +48,11 @@ at the versioned global module store. Compile and provide the matching
 `*.{dylib,so}` file with `./build.sh`.
 
 The native library exports the C-safe buffer FFI v1 protocol. This module
-requires the exact Calcit 0.58.1 declared in `deps.cirru`. Shared descriptors, buffer ownership, Cirru EDN transport,
+requires the exact Calcit 0.58.2 declared in `deps.cirru`. Shared descriptors, buffer ownership, Cirru EDN transport,
 and adapters come from
 [`calcit_native_ffi`](https://github.com/calcit-lang/calcit-native-ffi).
 
-本模块使用 deps.cirru 声明的精确 Calcit 0.58.1，并通过共享 `calcit_native_ffi`
+本模块使用 deps.cirru 声明的精确 Calcit 0.58.2，并通过共享 `calcit_native_ffi`
 维护 descriptor、buffer ownership、Cirru EDN transport 与 adapter，不再在本
 仓库复制协议模板。Legacy Rust ABI symbols are intentionally no longer exported.
 
