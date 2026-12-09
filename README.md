@@ -2,14 +2,14 @@
 
 > Calcit binding to clipboard, based on [cli_clipboard](https://docs.rs/cli-clipboard/latest/cli_clipboard/index.html).
 
-### Calcit 0.61.0 配对：使用者影响
+### Calcit 0.62.0-alpha.4 配对：使用者影响
 
-候选模块 **0.0.31** 配对正式 **Calcit 0.61.0**；已发布 **0.0.30** 配对 Calcit **0.58.2**，已发布 **0.0.29** 配对 Calcit **0.58.1**，已发布 **0.0.28** 配对 Calcit **0.58.0**，**0.0.27** 配对 Calcit **0.57.0**，**0.0.26** 配对 Calcit **0.53.0**，**0.0.25** 配对 Calcit **0.52.0**。下游应使用对应的正式 tag，
+当前源码配对预发布 **Calcit 0.62.0-alpha.4**，对应模块版本尚未发布；已发布 **0.0.30** 配对 Calcit **0.58.2**，已发布 **0.0.29** 配对 Calcit **0.58.1**，已发布 **0.0.28** 配对 Calcit **0.58.0**，**0.0.27** 配对 Calcit **0.57.0**，**0.0.26** 配对 Calcit **0.53.0**，**0.0.25** 配对 Calcit **0.52.0**。下游应使用对应的正式 tag，
 同步 deps.cirru 的精确工具链声明并保留 Caps strict；本模块仅支持 native，没有 npm runtime / JS/WASM 配对。
 
-本次对齐 Calcit 0.61.0。公开接口为 `copy! : String → Unit` 和 `paste! : () → String`，扫描未发现需要用 union 收紧的公开 Dynamic 参数。
+本次对齐 Calcit 0.62.0-alpha.4。公开接口为 `copy! : String → Unit` 和 `paste! : () → String`，扫描未发现需要用 union 收紧的公开 Dynamic 参数。
 剪贴板读写仍须由用户显式操作触发；类型检查通过不代表宿主权限或剪贴板可用。
-真实读写沿用原 CI 的隔离 Xvfb 和合成剪贴板验收，不读取或覆盖维护者桌面内容。
+真实读写沿用原 CI 的隔离 Xvfb 和合成剪贴板验收，不读取或覆盖维护者桌面内容。集成测试暂保留一处已废弃的 `try`，在异常时尝试恢复原剪贴板；若恢复本身失败，会报告恢复错误而非原错误。待有等价受检异常处理方式再迁移。
 Xvfb 仅验收 X11，不能据此宣称完成真实 Wayland 桌面兼容验收。
 
 原生 build.sh 从第一次 Cargo 调用起使用 --locked，锁不匹配时失败，不在安装时隐式修改。
