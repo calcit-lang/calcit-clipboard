@@ -22,6 +22,7 @@ expected=(
   calcit_ffi_buffer_free
   copy_calcit_ffi_v1
   paste_calcit_ffi_v1
+  try_paste_calcit_ffi_v1
 )
 
 for symbol in "${expected[@]}"; do
