@@ -47,18 +47,34 @@
                 let
                     expected $ str $ range 100
                   copy! expected
-                  let
-                      actual $ paste!
-                    copy! original
-                    assert= actual expected
+                  match (try-paste!)
+                    (:ok actual)
+                      do (copy! original) (assert= actual expected)
+                    (:err err)
+                      do (copy! original) (raise err)
                   println "|clipboard roundtrip passed"
               println "|clipboard integration test skipped; set CALCIT_CLIPBOARD_TEST=1 to run"
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
+        'try-paste! $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn try-paste! ()
+            let
+                reply $ decode-map-as
+                  &call-dylib-edn (get-dylib-path |/dylibs/libclipboard) |try_paste
+                  Map Tag String
+              match (.get reply :ok)
+                (:some text) (Result :ok text)
+                (:none)
+                  Result :err $ .unwrap-or (.get reply :err) "|clipboard read failed"
+          :examples $ []
+          :schema $ quote $ Fn
+            -> $ Result String String
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns clipboard.test
-          :require $ clipboard.core :refer $ copy! paste!
+          :require
+            clipboard.core :refer $ copy! paste!
+            clipboard.util :refer $ get-dylib-path
     'clipboard.util $ %{} 'FileEntry
       :defs $ {}
         'get-dylib-ext $ %{} 'CodeEntry (:doc |)

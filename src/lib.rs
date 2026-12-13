@@ -50,5 +50,17 @@ pub fn paste(args: Vec<Edn>) -> Result<Edn, String> {
   }
 }
 
+pub fn try_paste(args: Vec<Edn>) -> Result<Edn, String> {
+  if args.is_empty() {
+    match with_clipboard(ClipboardProvider::get_contents) {
+      Ok(content) => Ok(Edn::map_from_iter([(Edn::tag("ok"), Edn::str(content))])),
+      Err(e) => Ok(Edn::map_from_iter([(Edn::tag("err"), Edn::str(e))])),
+    }
+  } else {
+    Err(format!("try-paste! expected 0 arg, got {:?}", args))
+  }
+}
+
 calcit_native_ffi::export_edn_buffer_method_v1!(copy_calcit_ffi_v1, copy);
 calcit_native_ffi::export_edn_buffer_method_v1!(paste_calcit_ffi_v1, paste);
+calcit_native_ffi::export_edn_buffer_method_v1!(try_paste_calcit_ffi_v1, try_paste);
