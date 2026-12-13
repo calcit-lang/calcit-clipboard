@@ -44,16 +44,14 @@
               = |1 $ .unwrap-or (get-env |CALCIT_CLIPBOARD_TEST) |
               let
                   original $ paste!
-                try
+                let
+                    expected $ str $ range 100
+                  copy! expected
                   let
-                      expected $ str $ range 100
-                    copy! expected
-                    let
-                        actual $ paste!
-                      assert= actual expected
+                      actual $ paste!
                     copy! original
-                    println "|clipboard roundtrip passed"
-                  fn (error) (copy! original) (raise error)
+                    assert= actual expected
+                  println "|clipboard roundtrip passed"
               println "|clipboard integration test skipped; set CALCIT_CLIPBOARD_TEST=1 to run"
             , &unit
           :examples $ []
