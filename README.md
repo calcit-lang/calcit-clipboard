@@ -2,6 +2,8 @@
 
 > Calcit binding to clipboard, based on [cli_clipboard](https://docs.rs/cli-clipboard/latest/cli_clipboard/index.html).
 
+[Browse `calcit.cirru` online in Calcit Viewer](https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/calcit-clipboard)
+
 ### Calcit 0.66.0 配对：使用者影响
 
 正式版 **0.0.37** 配对正式 **Calcit 0.66.0**；已发布 **0.0.36** 配对预发布 **Calcit 0.66.0-rc.1**；已发布 **0.0.35** 配对预发布 **Calcit 0.65.0-rc.1**；已发布 **0.0.34** 配对正式 **Calcit 0.64.0**，已发布 **0.0.33** 配对正式 **Calcit 0.63.0**，已发布 **0.0.32** 配对正式 **Calcit 0.62.0**，已发布 **0.0.31** 配对 Calcit **0.62.0-alpha.4**，已发布 **0.0.30** 配对 Calcit **0.58.2**，已发布 **0.0.29** 配对 Calcit **0.58.1**，已发布 **0.0.28** 配对 Calcit **0.58.0**，**0.0.27** 配对 Calcit **0.57.0**，**0.0.26** 配对 Calcit **0.53.0**，**0.0.25** 配对 Calcit **0.52.0**。下游应使用对应的正式 tag，
