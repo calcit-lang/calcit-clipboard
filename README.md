@@ -2,7 +2,7 @@
 
 > Calcit binding to clipboard, based on [cli_clipboard](https://docs.rs/cli-clipboard/latest/cli_clipboard/index.html).
 
-[Browse `calcit.cirru` online in Calcit Viewer](https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/calcit-clipboard)
+<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/calcit-clipboard" target="_blank" rel="noopener noreferrer">Browse <code>calcit.cirru</code> online in Calcit Viewer</a>
 
 ### Calcit 0.66.0 配对：使用者影响
 
